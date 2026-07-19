@@ -17,6 +17,7 @@
 | 1 | U8 | LM393 - Comparador Dual | LM393DR | Texas Instruments | $12-18 | Mouser, LCSC |
 | 1 | U9 | CD4052 - Multiplexer Analógico | CD4052BE | Texas Instruments | $15-22 | Steren, SASA |
 | 1 | U10 | CSR8645 Módulo Bluetooth | CSR8645 Module | Varios | $180-250 | AliExpress, Mercado Libre |
+| 1 | U11 | 79L05 - Regulador -5V (rail analógico PGA/CD4052) | LM79L05 | Texas Instruments | $10-15 | Mouser, LCSC |
 
 ---
 
@@ -232,6 +233,35 @@
 ---
 
 ## ⚠️ NOTAS IMPORTANTES
+
+### Reconciliación esquemático ↔ BOM (rev. 3.0)
+
+El esquemático (`amplificador_clase.kicad_sch`) y el PCB (`amplificador_clase.kicad_pcb`)
+implementan exactamente la arquitectura de este BOM: **TPA3116D2 (U1) + PGA2311 (U2) +
+THAT1200 (U3) + ATmega328P (U4) + LM2596 (U5) + LM317/LM337 (U6/U7) + LM393 (U8) +
+CD4052 (U9) + Bluetooth CSR8645 (U10)**. Aclaraciones:
+
+- **U11 (79L05):** añadido para generar el rail **-5 V** que requiere la sección analógica
+  del PGA2311 (VA-) y el CD4052 (VEE). Se deriva de -15 V (LM337). No estaba en el BOM
+  original; es imprescindible para el control de volumen digital.
+- **Rails de alimentación:** +24 V (entrada) → LM2596 (+5 V digital), LM317 (+15 V) y
+  LM337 (-15 V) para THAT1200, 79L05 (-5 V). El PGA2311 usa +5 V / -5 V; el TPA3116D2
+  usa PVCC = +24 V.
+- **U8 (LM393):** comparador térmico. Compara el divisor del termistor NTC (TH1/R2) contra
+  una referencia (R3/R4) y genera `FAN_ON` para el ventilador; el ATmega también lee el NTC
+  por ADC.
+- **Selección de fuente:** en lugar de un switch mecánico de 3 posiciones, la selección
+  XLR/RCA/Bluetooth se hace con el **CD4052 (U9)** controlado por el ATmega y el encoder.
+- **Referencias de resistencias/condensadores:** el esquemático usa designadores concretos
+  (R1–R13, C1–C20, etc.); las cantidades de las tablas de pasivos siguen siendo válidas como
+  lista de compra.
+
+### Elementos opcionales / de chasis (no en el esquemático principal)
+
+- **T1 + D3/D4 (1N4007):** fuente toroidal ±15 V alternativa; el esquemático toma el rail
+  negativo no regulado por la bornera `J_ACN`. Poblar sólo si se usa esa fuente.
+- **RV3/RV4 (bass/treble), SW1, SW2, J9 (USB), antena BT:** elementos de panel/chasis o de
+  una futura placa de control; no forman parte del esquemático eléctrico de esta revisión.
 
 ### Componentes Críticos (No Sustituir)
 
