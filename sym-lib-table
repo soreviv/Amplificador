@@ -1,3 +1,4 @@
 (sym_lib_table
-  (lib (name "amplificador_clase")(type "KiCad")(uri "${KIPRJMOD}/libraries/amplificador_clase.kicad_sym")(options "")(descr ""))
+  (version 7)
+  (lib (name "amplificador_clase")(type "KiCad")(uri "${KIPRJMOD}/libraries/amplificador_clase.kicad_sym")(options "")(descr "Símbolos propios del proyecto (TPA3116D2, PGA2311, THAT1200, CSR8645, SSD1306)"))
 )

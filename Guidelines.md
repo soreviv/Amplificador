@@ -1,5 +1,15 @@
 # Guía Completa para PCB en KiCAD 9 - Amplificador TPA3116D2
 
+> **Arquitectura (rev. 3.0):** TPA3116D2 (U1) + PGA2311 (U2, volumen digital) +
+> THAT1200 (U3, entrada balanceada) + ATmega328P (U4) + Bluetooth CSR8645 (U10) +
+> CD4052 (U9, selector) + reguladores LM2596/LM317/LM337/79L05 + LM393 (U8, térmico).
+>
+> **Nets de referencia en el proyecto:** un único net de tierra **`GND`** (el
+> "star-ground" AGND/PGND se implementa físicamente dividiendo la zona sobre el
+> mismo net `GND`), alimentación de potencia del amplificador **`PVCC`** (= +24 V) y
+> rails **+5 V / +15 V / -15 V / -5 V**. El proyecto entregado pasa ERC (sólo avisos
+> benignos) y DRC (sólo ratsnest: la placa se entrega colocada, lista para rutear).
+
 ## 📋 Configuración del Proyecto
 
 ### 1. Configuración Inicial de KiCAD 9
@@ -46,7 +56,7 @@ PRIORIDAD MÁXIMA:
 1. Colocar TPA3116D2 en el CENTRO del PCB
 2. Orientación: Pines de salida hacia los conectores de parlantes
 3. Espacio libre alrededor: mínimo 10mm en todos lados
-4. Pad térmico inferior debe conectarse a PGND con múltiples vías térmicas
+4. Pad térmico inferior (pin 33) debe conectarse a GND con múltiples vías térmicas
 ```
 
 ### Filtros LC de Salida (CRÍTICO ⚡)
@@ -95,12 +105,12 @@ Pistas de señal: alejadas de PVDD y pistas OUT±
 ```
 ⚠️ SUPER IMPORTANTE: Separar grounds analógico y digital
 
-Bottom Layer:
+Bottom Layer (ambas zonas usan el MISMO net GND, divididas físicamente):
 ┌──────────────────────────────────────┐
-│  AGND Zone    │    PGND Zone         │
-│  (Audio)      │    (Power)           │
+│  AGND (audio) │    PGND (potencia)   │
+│  zona GND     │    zona GND          │
 │               │                      │
-│   Star Point ──── Single Connection  │
+│   Star Point ──── Unión única        │
 │    (cerca del IC)                    │
 └──────────────────────────────────────┘
 
@@ -110,15 +120,13 @@ Conexión: Una pista ancha (3mm) o múltiples vías
 
 ### KiCAD 9 - Creación de Zonas:
 ```
-1. Selecciona "Add Filled Zone" (B.Cu layer)
-2. Crea zona PGND: conecta a net "PGND"
-   - Priority: 1
-   - Clearance: 0.5mm
-3. Crea zona AGND: conecta a net "AGND"  
-   - Priority: 1
-   - Clearance: 0.5mm
-4. Mantén 5mm de separación entre zonas
-5. Únelas solo en el star point con pista de 3mm
+El proyecto ya incluye dos zonas GND (F.Cu y B.Cu). Para el star-ground:
+1. Selecciona "Add Filled Zone" y usa el net "GND"
+2. Zona de potencia (lado TPA3116/salidas): Priority 1
+3. Zona de audio (lado THAT1200/PGA2311): Priority 1
+4. Divide ambas regiones y únelas sólo en el star point (debajo del IC)
+   con una pista ancha (3mm) o varias vías
+Nota: al ser el mismo net GND, el ruteo/relleno define la separación AGND/PGND.
 ```
 
 ## 📏 Dimensiones del PCB
@@ -148,7 +156,7 @@ TPA3116D2 tiene pad térmico inferior (DAP)
 
 En KiCAD:
 1. Asegúrate que el footprint tenga el pad térmico
-2. Conecta DAP a PGND
+2. Conecta DAP a GND (net único de tierra)
 3. Usa matriz de vías térmicas:
 
      Via  Via  Via
@@ -180,7 +188,7 @@ Contramedidas:
 1. Pistas lo más cortas posible
 2. Pistas OUT+ y OUT- en paralelo (acoplamiento diferencial)
 3. Ground plane continuo debajo
-4. Ferrite bead (FB1) en línea PVDD
+4. Ferrite bead (FB1) en línea PVCC (+24 V hacia el TPA3116D2)
 5. Filtro LC bien diseñado
 ```
 
@@ -193,7 +201,7 @@ Mantener SEPARADAS:
 
 Evitar cruce de pistas:
 - Pistas IN no deben cruzar debajo de OUT
-- AVDD separado de PVDD
+- Señal analógica (VOL_*/SEL_*/BAL_*) separada de PVCC y OUT±
 ```
 
 ## 🔧 Footprints en KiCAD 9
@@ -202,13 +210,12 @@ Evitar cruce de pistas:
 ```
 IC Principal:
 TPA3116D2: HTSSOP-32 (Thermal pad)
-Librería: Texas_Instruments o crear custom
+Símbolo: incluido en libraries/amplificador_clase.kicad_sym (custom)
+Footprint: Package_SO:HTSSOP-32-1EP...ThermalVias (estándar KiCad)
 
-Si no existe:
-1. Symbol: crear desde datasheet (pág. 2-3)
-2. Footprint: HTSSOP-32 con thermal pad
-   - Pitch: 0.65mm
-   - Thermal pad: ~4x4mm central
+Símbolos custom del proyecto (libraries/amplificador_clase.kicad_sym):
+- TPA3116D2, PGA2311, THAT1200, CSR8645_Module, SSD1306_I2C, LM393
+El resto usa librerías estándar de KiCad 9.
 ```
 
 ### Footprints Personalizados
