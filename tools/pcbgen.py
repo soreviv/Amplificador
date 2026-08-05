@@ -132,7 +132,7 @@ LAYOUT = {
     "C10": (105, 63, 0), "C11": (108, 65, 0),
     # ---- LC output filters + speaker terminals (right) ----
     "L1":  (114, 50, 0), "L2": (128, 50, 0),
-    "C6":  (114, 57, 0), "C7": (128, 57, 0),
+    "C6":  (114, 57, 0), "C7": (132, 57, 0),
     "L3":  (114, 64, 0), "L4": (128, 64, 0),
     "C8":  (114, 72, 0), "C9": (128, 72, 0),
     "J4":  (143, 53, 90),  # SPK_L terminal
@@ -142,10 +142,12 @@ LAYOUT = {
     "Y1":  (46, 88, 0),
     "C14": (43, 95, 0), "C15": (49, 95, 0),
     "R1":  (67, 84, 0), "C16": (67, 88, 0),
-    "OLED1": (80, 88, 0),  # OLED header
+    "OLED1": (83, 88, 0),  # OLED header (vertical 1x4, extends down to ~y95.6)
     "ENC1": (100, 89, 0),  # encoder
-    "LED1": (72, 85, 0), "R5": (72, 90, 0),
-    "LED2": (76, 85, 0), "R6": (76, 90, 0),
+    # PWR/CLIP LEDs in a single row between U4 and OLED1, below U4's courtyard
+    # (keeps the bottom-edge channel clear for ENC_SW/MUX/SPI escapes)
+    "LED1": (67.5, 95.7, 0), "R5": (71.0, 95.7, 0),
+    "LED2": (74.5, 95.7, 0), "R6": (78.0, 95.7, 0),
     # ---- thermal sense / fan comparator (bottom-right) ----
     "U8":  (128, 84, 0),   # LM393
     "TH1": (128, 91, 0),   # NTC
