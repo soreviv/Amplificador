@@ -249,13 +249,13 @@ C("C2","Device:C_Polarized","100uF/35V","Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 C("C3","Device:C","100nF","Capacitor_SMD:C_0603_1608Metric",(350,220),{"1":"PVCC","2":"GND"})
 
 # ---- LC output filters ----
-C("L1","Device:L","10uH","Inductor_SMD:L_Sunlord_SWRB1207S",(470,120),{"1":"OUTPL","2":"SPK_L+"})
+C("L1","Device:L","10uH","Inductor_SMD:L_Bourns-SRN8040_8x8.15mm",(470,120),{"1":"OUTPL","2":"SPK_L+"})
 C("C6","Device:C","680nF","Capacitor_SMD:C_1210_3225Metric",(490,120),{"1":"SPK_L+","2":"GND"})
-C("L2","Device:L","10uH","Inductor_SMD:L_Sunlord_SWRB1207S",(470,135),{"1":"OUTNL","2":"SPK_L-"})
+C("L2","Device:L","10uH","Inductor_SMD:L_Bourns-SRN8040_8x8.15mm",(470,135),{"1":"OUTNL","2":"SPK_L-"})
 C("C7","Device:C","680nF","Capacitor_SMD:C_1210_3225Metric",(490,135),{"1":"SPK_L-","2":"GND"})
-C("L3","Device:L","10uH","Inductor_SMD:L_Sunlord_SWRB1207S",(470,150),{"1":"OUTPR","2":"SPK_R+"})
+C("L3","Device:L","10uH","Inductor_SMD:L_Bourns-SRN8040_8x8.15mm",(470,150),{"1":"OUTPR","2":"SPK_R+"})
 C("C8","Device:C","680nF","Capacitor_SMD:C_1210_3225Metric",(490,150),{"1":"SPK_R+","2":"GND"})
-C("L4","Device:L","10uH","Inductor_SMD:L_Sunlord_SWRB1207S",(470,165),{"1":"OUTNR","2":"SPK_R-"})
+C("L4","Device:L","10uH","Inductor_SMD:L_Bourns-SRN8040_8x8.15mm",(470,165),{"1":"OUTNR","2":"SPK_R-"})
 C("C9","Device:C","680nF","Capacitor_SMD:C_1210_3225Metric",(490,165),{"1":"SPK_R-","2":"GND"})
 C("J4","Connector:Screw_Terminal_01x02","SPK_L","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
   (530,125),{"1":"SPK_L+","2":"SPK_L-"})

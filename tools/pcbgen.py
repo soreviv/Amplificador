@@ -41,7 +41,7 @@ for c in gen.COMPONENTS:
 netcode = {n: i + 1 for i, n in enumerate(netnames)}  # 0 reserved for no-net
 
 # ---------------- footprint emit ----------------
-def place_footprint(comp, x, y):
+def place_footprint(comp, x, y, rot=0):
     txt = read_fp(comp["fp"]).rstrip()
     assert txt.startswith("(footprint")
     # set reference / value property text (first occurrences)
@@ -53,7 +53,8 @@ def place_footprint(comp, x, y):
     m = re.search(r'\(layer "[^"]+"\)\n', txt)
     ins = m.end()
     fu = U("fp-" + comp["ref"])
-    txt = txt[:ins] + f'\t(at {x:g} {y:g})\n\t(uuid "{fu}")\n' + txt[ins:]
+    at = f'{x:g} {y:g}' + (f' {rot:g}' if rot else '')
+    txt = txt[:ins] + f'\t(at {at})\n\t(uuid "{fu}")\n' + txt[ins:]
     # assign nets to pads
     out = []
     idx = 0
@@ -89,29 +90,86 @@ def place_mounting_hole(ref, x, y):
     return txt
 
 # ---------------- layout ----------------
-MARGIN = 15.0
-COLS = 9
-CELL_X = 45.0
-CELL_Y = 42.0
-n = len(gen.COMPONENTS)
-rows = math.ceil(n / COLS)
-board_w = COLS * CELL_X + 2 * MARGIN
-board_h = rows * CELL_Y + 2 * MARGIN + 10
+# Board = 150 x 100 mm (main PCB target from BOM). Origin top-left, y down.
+# Curated region-based placement: power/regs top, inputs left, audio chain
+# center, TPA + LC filters + speaker terminals right, digital/thermal bottom.
+board_w = 150.0
+board_h = 100.0
+
+# ref -> (x, y, rotation_deg). Coordinates tuned against real courtyard boxes.
+LAYOUT = {
+    # ---- DC power input + buck (top band, left->right) ----
+    "J8":  (18, 15, 0),    # barrel jack 24V
+    "F1":  (28, 12, 0),    # fuse clip 5x20
+    "D1":  (54, 9, 0),     # schottky
+    "D2":  (54, 15, 0),    # TVS
+    "FB1": (64, 12, 0),    # ferrite bead
+    "C1":  (20, 34, 0),    # 2200uF bulk
+    "U5":  (78, 13, 0),    # LM2596 buck -> +5V
+    # ---- analog regulators (top-right band) ----
+    "U6":  (95, 12, 0),    # LM317 +15V
+    "U7":  (108, 12, 0),   # LM337 -15V
+    "U11": (120, 11, 0),   # 79L05 -5V
+    "R10": (95, 24, 0), "R11": (100, 24, 0),
+    "R12": (108, 24, 0), "R13": (113, 24, 0),
+    "C17": (95, 30, 0), "C18": (100, 30, 0),
+    "C19": (119, 24, 0), "C20": (124, 24, 0),
+    "J_ACN": (141, 30, 90),  # -V unreg terminal
+    # ---- inputs (left column) ----
+    "J1":  (16, 62, 0),    # XLR balanced in
+    "R7":  (33, 49, 0), "R8": (38, 49, 0),
+    "U3":  (37, 58, 0),    # THAT1200
+    "U10": (18, 88, 90),   # CSR8645 module header
+    "J2":  (36, 90, 0),    # RCA L/R header
+    # ---- audio chain (center) ----
+    "U2":  (60, 57, 0),    # PGA2311
+    "U9":  (60, 73, 0),    # CD4052 selector
+    "RV1": (52, 32, 0),    # dual pot (volume)
+    # ---- TPA3116 + decoupling (center-right) ----
+    "U1":  (98, 62, 0),    # TPA3116D2
+    "C2":  (83, 51, 0), "C3": (90, 45, 0),
+    "C12": (105, 59, 0), "C13": (108, 61, 0),
+    "C10": (105, 63, 0), "C11": (108, 65, 0),
+    # ---- LC output filters + speaker terminals (right) ----
+    "L1":  (114, 50, 0), "L2": (128, 50, 0),
+    "C6":  (114, 57, 0), "C7": (128, 57, 0),
+    "L3":  (114, 64, 0), "L4": (128, 64, 0),
+    "C8":  (114, 72, 0), "C9": (128, 72, 0),
+    "J4":  (143, 53, 90),  # SPK_L terminal
+    "J5":  (143, 71, 90),  # SPK_R terminal
+    # ---- digital section (bottom) ----
+    "U4":  (60, 90, 0),    # ATmega328P
+    "Y1":  (46, 88, 0),
+    "C14": (43, 95, 0), "C15": (49, 95, 0),
+    "R1":  (67, 84, 0), "C16": (67, 88, 0),
+    "OLED1": (80, 88, 0),  # OLED header
+    "ENC1": (100, 89, 0),  # encoder
+    "LED1": (72, 85, 0), "R5": (72, 90, 0),
+    "LED2": (76, 85, 0), "R6": (76, 90, 0),
+    # ---- thermal sense / fan comparator (bottom-right) ----
+    "U8":  (128, 84, 0),   # LM393
+    "TH1": (128, 91, 0),   # NTC
+    "R2":  (122, 96, 0), "R3": (130, 96, 0), "R4": (135, 96, 0),
+}
 
 placed = []
-for i, comp in enumerate(gen.COMPONENTS):
-    col = i % COLS
-    row = i // COLS
-    x = MARGIN + CELL_X / 2 + col * CELL_X
-    y = MARGIN + CELL_Y / 2 + row * CELL_Y
-    placed.append(place_footprint(comp, x, y))
+_fallback = 0
+for comp in gen.COMPONENTS:
+    if comp["ref"] in LAYOUT:
+        x, y, rot = LAYOUT[comp["ref"]]
+    else:  # safety net for any unplaced ref
+        x = 5 + (_fallback % 10) * 4
+        y = 5 + (_fallback // 10) * 4
+        rot = 0
+        _fallback += 1
+    placed.append(place_footprint(comp, x, y, rot))
 
-# mounting holes at corners
+# mounting holes 4mm from each corner
 mh = [
-    place_mounting_hole("H1", MARGIN/2, MARGIN/2),
-    place_mounting_hole("H2", board_w - MARGIN/2, MARGIN/2),
-    place_mounting_hole("H3", MARGIN/2, board_h - MARGIN/2),
-    place_mounting_hole("H4", board_w - MARGIN/2, board_h - MARGIN/2),
+    place_mounting_hole("H1", 4, 4),
+    place_mounting_hole("H2", board_w - 4, 4),
+    place_mounting_hole("H3", 4, board_h - 4),
+    place_mounting_hole("H4", board_w - 4, board_h - 4),
 ]
 
 # ---------------- board sections ----------------

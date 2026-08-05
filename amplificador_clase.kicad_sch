@@ -6383,7 +6383,7 @@
     (uuid "da7331e4-ebf3-553b-a4d1-b7a1d5ea0ca8")
     (property "Reference" "L1" (at 469.9 118.11 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "10uH" (at 469.9 120.65 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Inductor_SMD:L_Sunlord_SWRB1207S" (at 469.9 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Footprint" "Inductor_SMD:L_Bourns-SRN8040_8x8.15mm" (at 469.9 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "L1") (unit 1))))
   )
   (symbol
@@ -6405,7 +6405,7 @@
     (uuid "281ff01c-9a2a-52f7-93fe-e5bc38733591")
     (property "Reference" "L2" (at 469.9 133.35 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "10uH" (at 469.9 135.89 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Inductor_SMD:L_Sunlord_SWRB1207S" (at 469.9 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Footprint" "Inductor_SMD:L_Bourns-SRN8040_8x8.15mm" (at 469.9 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "L2") (unit 1))))
   )
   (symbol
@@ -6427,7 +6427,7 @@
     (uuid "398b8ef3-3f26-5c41-8a3d-d80080c65fd6")
     (property "Reference" "L3" (at 469.9 148.59 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "10uH" (at 469.9 151.13 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Inductor_SMD:L_Sunlord_SWRB1207S" (at 469.9 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Footprint" "Inductor_SMD:L_Bourns-SRN8040_8x8.15mm" (at 469.9 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "L3") (unit 1))))
   )
   (symbol
@@ -6449,7 +6449,7 @@
     (uuid "79aeda6a-7709-5b76-8661-c949b59e5388")
     (property "Reference" "L4" (at 469.9 163.83 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "10uH" (at 469.9 166.37 0) (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Inductor_SMD:L_Sunlord_SWRB1207S" (at 469.9 165.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Footprint" "Inductor_SMD:L_Bourns-SRN8040_8x8.15mm" (at 469.9 165.1 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "L4") (unit 1))))
   )
   (symbol
