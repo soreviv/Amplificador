@@ -38,8 +38,9 @@ kicad-cli sch export bom \
   --labels 'Designator,Comment,Footprint,Qty,DNP' \
   --group-by Value --ref-range-delimiter "" -o "$OUT/bom.csv" "$SCH"
 
+# Origen absoluto para que coincida con Gerbers/taladros (que usan absolute).
 kicad-cli pcb export pos --side both --format csv --units mm \
-  --use-drill-file-origin -o "$OUT/positions.csv" "$PCB"
+  -o "$OUT/positions.csv" "$PCB"
 
 # --- Empaquetar ---
 ( cd "$OUT" && zip -qr amplificador_clase_gerbers_jlcpcb.zip gerbers )
