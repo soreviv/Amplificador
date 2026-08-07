@@ -31,12 +31,20 @@ def via(x, y, net):
     v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNetCode(codes[net]); b.Add(v)
 
 
-def track(x1, y1, x2, y2, net, w, layer):
-    t = pcbnew.PCB_TRACK(b)
-    t.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1)))
-    t.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2), pcbnew.FromMM(y2)))
-    t.SetWidth(pcbnew.FromMM(w)); t.SetLayer(layer); t.SetNetCode(codes[net]); b.Add(t)
-
+# Tie GND pins whose local fill puddle gets pinched off: a short stub routed
+# OUTWARD from the chip to a via that drops onto the main B.Cu GND plane.
+GND_TIES = [((55.84, 88.80), (54.60, 88.80)),   # U4.3  (left)
+            ((55.84, 90.40), (54.60, 90.40)),   # U4.5  (left)
+            ((64.16, 89.60), (65.40, 89.60)),   # U4.21 (right)
+            ((57.52, 74.91), (56.30, 74.91))]   # U9.6  (left)
+for (px, py), (vx, vy) in GND_TIES:
+    vp = pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+    for t in list(b.GetTracks()):
+        if isinstance(t, pcbnew.PCB_VIA) and \
+                (t.GetPosition() - vp).EuclideanNorm() < pcbnew.FromMM(0.4):
+            b.Remove(t)
+    track(px, py, vx, vy, "GND", 0.3, pcbnew.F_Cu)
+    via(vx, vy, "GND")
 
 for z in b.Zones():
     if z.GetNetname() == "GND":
