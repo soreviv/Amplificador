@@ -4,3 +4,6 @@
 *-bak*
 _autosave*
 \#auto_saved_files\#
+
+# Paquete de fabricacion generado por tools/gen_fab.sh
+fab/
