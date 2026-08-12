@@ -176,7 +176,7 @@ C("U5","Regulator_Switching:LM2596S-5","LM2596S-5.0","Package_TO_SOT_SMD:TO-263-
   (200,40), {"1":"+24V","2":"SW5V","3":"GND","4":"+5V","5":"GND"})
 C("C22","Device:C_Polarized","100uF/35V","Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
   (195,55), {"1":"+24V","2":"GND"})
-C("D3","Diode:1N5822","1N5822","Diode_SMD:D_SMB_Handsoldering",
+C("D5","Diode:1N5822","1N5822","Diode_SMD:D_SMB_Handsoldering",
   (215,40), {"1":"SW5V","2":"GND"})
 C("L5","Device:L","33uH","Inductor_SMD:L_Bourns_SRR1260",
   (230,55), {"1":"SW5V","2":"+5V"})

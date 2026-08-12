@@ -28,6 +28,7 @@
 | 1 | D1 | Diodo Schottky 3A 40V | 1N5822 | Vishay | $8-12 | SASA, Mouser |
 | 1 | D2 | TVS Diode 30V | P6KE30A | Littelfuse | $12-18 | Mouser, LCSC |
 | 2 | D3, D4 | Diodo Rectificador 1A | 1N4007 | Vishay | $2-4 c/u | SASA, Steren |
+| 1 | D5 | Diodo Schottky de rueda libre (buck U5/LM2596) | 1N5822 | Vishay | $8-12 | SASA, Mouser |
 | 2 | LED1, LED2 | LED 3mm Verde/Rojo | - | Genérico | $3-5 c/u | Steren, SASA |
 
 ---
@@ -41,6 +42,7 @@
 | 8 | 10kΩ | R4, etc | $2 | $16 |
 | 4 | 47kΩ | R2, R3, etc | $2 | $8 |
 | 2 | 100kΩ | - | $2 | $4 |
+| 1 | 10kΩ | R14 (pull-up FAN_ON) | $2 | $2 |
 | 2 | 0.1Ω 2W | R_sense (corriente) | $12 | $24 |
 
 **Subtotal Resistencias:** ~$92
@@ -66,7 +68,8 @@
 | Cant | Valor | Voltaje | Referencia | Precio Unit (MXN) | Total (MXN) |
 |------|-------|---------|------------|------------------|-------------|
 | 2 | 2200µF | 35V | C1 | $35 | $70 |
-| 4 | 100µF | 35V | C2, etc | $8 | $32 |
+| 4 | 100µF | 35V | C2, C22, etc | $8 | $32 |
+| 1 | 100µF | 25V | C21 (salida buck U5) | $8 | $8 |
 | 4 | 47µF | 50V | - | $6 | $24 |
 | 6 | 10µF | 50V | - | $4 | $24 |
 
@@ -95,6 +98,7 @@
 | Cant | Referencia | Descripción | Part Number | Precio Aprox (MXN) | Proveedor |
 |------|------------|-------------|-------------|-------------------|-----------|
 | 4 | L1-L4 | Inductor 10µH 5A Toroide | SRR1260-100M | Bourns | $45-65 c/u | Mouser, LCSC |
+| 1 | L5 | Inductor de potencia 33µH (buck U5/LM2596) | SRR1260-330M | Bourns | $45-65 | Mouser, LCSC |
 | 1 | FB1 | Ferrite Bead 600Ω@100MHz | BLM21PG601 | Murata | $8-12 | Mouser |
 
 **Subtotal Inductores:** ~$260
@@ -253,8 +257,15 @@ CD4052 (U9) + Bluetooth CSR8645 (U10)**. Aclaraciones:
 - **Selección de fuente:** en lugar de un switch mecánico de 3 posiciones, la selección
   XLR/RCA/Bluetooth se hace con el **CD4052 (U9)** controlado por el ATmega y el encoder.
 - **Referencias de resistencias/condensadores:** el esquemático usa designadores concretos
-  (R1–R13, C1–C20, etc.); las cantidades de las tablas de pasivos siguen siendo válidas como
+  (R1–R14, C1–C22, etc.); las cantidades de las tablas de pasivos siguen siendo válidas como
   lista de compra.
+- **U5 (LM2596) etapa completa:** el chip pelado (LM2596S-5.0, TO-263-5) requiere componentes
+  externos que antes faltaban en el esquemático: L5 (inductor 33µH) y D5 (Schottky 1N5822,
+  rueda libre) entre el pin OUT y el rail +5V, más C22 (100µF, entrada) y C21 (100µF, salida).
+  D5 es un componente distinto de D3/D4 (fuente toroidal opcional, ver más abajo) aunque
+  comparte part number 1N5822 con D1.
+- **R14:** pull-up 10kΩ en `FAN_ON` (salida open-collector de U8/LM393); sin esta resistencia
+  el nivel del net queda indefinido.
 
 ### Elementos opcionales / de chasis (no en el esquemático principal)
 
