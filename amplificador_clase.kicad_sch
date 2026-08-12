@@ -6061,6 +6061,307 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "Transistor_FET:AO3400A"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_GSD"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "AO3400A_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AO3400A_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
   (symbol "amplificador_clase:CSR8645_Module"
     (pin_names (offset 1.016))
     (exclude_from_sim no) (in_bom yes) (on_board yes)
@@ -7180,6 +7481,50 @@
     (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "R14") (unit 1))))
   )
   (symbol
+    (lib_id "Device:R")
+    (at 139.7 299.72 0)
+    (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "235a24c7-df29-544c-bc2a-13bedaf68fb2")
+    (property "Reference" "R15" (at 139.7 298.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100" (at 139.7 300.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 139.7 299.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "R15") (unit 1))))
+  )
+  (symbol
+    (lib_id "Transistor_FET:AO3400A")
+    (at 154.94 299.72 0)
+    (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "b28f45d5-da6d-50df-97af-8670da07a986")
+    (property "Reference" "Q2" (at 154.94 298.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "AO3400A" (at 154.94 300.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 154.94 299.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "Q2") (unit 1))))
+  )
+  (symbol
+    (lib_id "Diode:1N5822")
+    (at 154.94 284.48 0)
+    (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "a0512413-24ae-5184-be63-f0283ead88a4")
+    (property "Reference" "D6" (at 154.94 283.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "1N5822" (at 154.94 285.75 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Diode_SMD:D_SMB_Handsoldering" (at 154.94 284.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "D6") (unit 1))))
+  )
+  (symbol
+    (lib_id "Connector:Screw_Terminal_01x02")
+    (at 170.18 299.72 0)
+    (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "77b5c966-4aa8-56f9-bede-3a7a1a537c39")
+    (property "Reference" "J6" (at 170.18 298.45 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "FAN_24V" (at 170.18 300.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 170.18 299.72 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (instances (project "amplificador_clase" (path "/a11b0000-0000-4000-8000-000000000001" (reference "J6") (unit 1))))
+  )
+  (symbol
     (lib_id "Device:C")
     (at 119.38 180.34 0)
     (unit 1)
@@ -7955,6 +8300,33 @@
   (global_label "FAN_ON" (shape bidirectional) (at 124.46 303.53 0)
     (effects (font (size 1.27 1.27)) (justify left))
     (uuid "58ac62e1-bac4-5017-9061-075acfcaf781"))
+  (global_label "FAN_ON" (shape bidirectional) (at 139.7 295.91 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "faa52459-31b7-55bd-9e2c-15435e6ffbcc"))
+  (global_label "FAN_GATE" (shape bidirectional) (at 139.7 303.53 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "c7119ef1-ce62-5218-aa7c-6916cfb3595c"))
+  (global_label "FAN_GATE" (shape bidirectional) (at 149.86 299.72 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "69dcc953-bbe3-5c99-9746-04103b83d109"))
+  (global_label "GND" (shape bidirectional) (at 157.48 304.8 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "86f6ce39-d51a-5cf5-9e93-23cc75581dfe"))
+  (global_label "FAN_SW" (shape bidirectional) (at 157.48 294.64 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "381df62c-47c4-53ac-aec2-ba2738aeb3a6"))
+  (global_label "PVCC" (shape bidirectional) (at 151.13 284.48 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "46a1b267-20b1-583c-8eb6-8c267e1ef11d"))
+  (global_label "FAN_SW" (shape bidirectional) (at 158.75 284.48 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "28f0eead-e6a1-522b-aadc-2f2142401f6d"))
+  (global_label "PVCC" (shape bidirectional) (at 165.1 299.72 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "4357a2c4-24c0-5d70-a18f-06106ec45df1"))
+  (global_label "FAN_SW" (shape bidirectional) (at 165.1 302.26 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "3c0dcd9d-d540-5537-be23-03889c2edad1"))
   (global_label "+15V" (shape bidirectional) (at 119.38 176.53 0)
     (effects (font (size 1.27 1.27)) (justify left))
     (uuid "0ea2b780-1d76-594b-b522-0a8d351aaf87"))

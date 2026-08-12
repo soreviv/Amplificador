@@ -111,7 +111,7 @@
 |------|------------|-------------|-------------------|-----------|
 | 1 | J1 | Conector XLR Hembra Panel | $85-120 | Steren, SASA |
 | 2 | J2, J3 | Conector RCA Hembra (par) | $45-65 | Steren |
-| 4 | J4-J7 | Terminales Bornera 5mm | $12-18 c/u | SASA, Steren |
+| 4 | J4-J7 | Terminales Bornera 5mm (J4/J5 parlantes, J6 ventilador, J7 libre) | $12-18 c/u | SASA, Steren |
 | 1 | J8 | Jack DC 5.5×2.1mm Panel | $15-25 | Steren |
 | 1 | J9 | USB Mini/Micro Panel | $25-35 | LCSC |
 | 1 | SW1 | Switch 3 posiciones | $35-55 | Steren |
@@ -152,8 +152,10 @@
 |------|------------|-------------|-------------------|-----------|
 | 1 | HS1 | Disipador TO-220 40×25×10mm | $45-75 | SASA, LCSC |
 | 1 | - | Pasta térmica 1g | $25-40 | Steren |
-| 1 | - | Ventilador 80mm 12V silencioso | $85-120 | Mercado Libre |
+| 1 | - | Ventilador 80mm 24V silencioso (J6) | $85-120 | Mercado Libre |
 | 1 | TH1 | Termistor NTC 10kΩ | $12-18 | Mouser, LCSC |
+| 1 | Q2 | MOSFET N-Ch lógico (driver ventilador) | AO3400A | $3-6 | LCSC |
+| 1 | D6 | Diodo Schottky rueda libre (ventilador) | 1N5822 | $8-12 | SASA, Mouser |
 | 4 | - | Tornillos M3 + arandelas disipador | $5-8 | Tlapalería |
 
 **Subtotal Térmico:** ~$210
@@ -266,6 +268,13 @@ CD4052 (U9) + Bluetooth CSR8645 (U10)**. Aclaraciones:
   comparte part number 1N5822 con D1.
 - **R14:** pull-up 10kΩ en `FAN_ON` (salida open-collector de U8/LM393); sin esta resistencia
   el nivel del net queda indefinido.
+- **Driver de ventilador (R15/Q2/D6/J6):** `FAN_ON` es solo el nivel lógico del comparador;
+  el LM393 no puede entregar la corriente de un ventilador real. R15 (100Ω) + Q2 (MOSFET
+  N-Ch AO3400A) forman un interruptor de bajo lado que conmuta el retorno del ventilador a
+  GND; D6 (1N5822) absorbe el pico inductivo al apagar. El ventilador se alimenta de **PVCC
+  (+24V)** en vez de 12V (no existe rail de 12V en la placa) — el BOM de gestión térmica se
+  actualizó de 12V a 24V en consecuencia. El pin `FAN_ON` del ATmega (PD4) solo **sensa**
+  el estado; el LM393 enciende/apaga el ventilador de forma autónoma por hardware.
 
 ### Elementos opcionales / de chasis (no en el esquemático principal)
 

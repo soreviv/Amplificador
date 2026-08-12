@@ -129,6 +129,7 @@ STD_FILES = {
  "Analog_Switch": "Analog_Switch.kicad_sym",
  "Regulator_Linear": "Regulator_Linear.kicad_sym",
  "Regulator_Switching": "Regulator_Switching.kicad_sym",
+ "Transistor_FET": "Transistor_FET.kicad_sym",
  "MCU_Microchip_ATmega": "MCU_Microchip_ATmega.kicad_sym",
 }
 
@@ -314,8 +315,20 @@ C("U8","amplificador_clase:LM393","LM393","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
   (110,300), {"3":"NTC_SENSE","2":"TREF","1":"FAN_ON","8":"+5V","4":"GND",
               "5":"GND","6":"GND"}, nc=["7"])
 # Pull-up for LM393 open-collector output (U8 pin1 can only pull low); the
-# ATmega pin on this net must be configured as input only.
+# ATmega pin on this net must be configured as input only (senses fan status,
+# never drives it -- the comparator switches the fan autonomously in hardware).
 C("R14","Device:R","10k","Resistor_SMD:R_0805_2012Metric",(125,300),{"1":"+5V","2":"FAN_ON"})
+
+# Fan power driver: FAN_ON (logic level) -> gate resistor -> low-side N-MOSFET
+# switching the fan return to GND. Fan+ runs off PVCC (+24V) since no +12V
+# rail exists on this board; D6 clamps the motor's inductive turn-off kick.
+C("R15","Device:R","100","Resistor_SMD:R_0805_2012Metric",(140,300),{"1":"FAN_ON","2":"FAN_GATE"})
+C("Q2","Transistor_FET:AO3400A","AO3400A","Package_TO_SOT_SMD:SOT-23",
+  (155,300), {"1":"FAN_GATE","2":"GND","3":"FAN_SW"})
+C("D6","Diode:1N5822","1N5822","Diode_SMD:D_SMB_Handsoldering",
+  (155,285), {"1":"PVCC","2":"FAN_SW"})
+C("J6","Connector:Screw_Terminal_01x02","FAN_24V","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+  (170,300), {"1":"PVCC","2":"FAN_SW"})
 
 # Decoupling for analog ICs
 C("C17","Device:C","100nF","Capacitor_SMD:C_0603_1608Metric",(120,180),{"1":"+15V","2":"GND"})
