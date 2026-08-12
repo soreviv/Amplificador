@@ -152,7 +152,7 @@
 |------|------------|-------------|-------------------|-----------|
 | 1 | HS1 | Disipador TO-220 40×25×10mm | $45-75 | SASA, LCSC |
 | 1 | - | Pasta térmica 1g | $25-40 | Steren |
-| 1 | - | Ventilador 80mm 24V silencioso (J6) | $85-120 | Mercado Libre |
+| 1 | - | Ventilador 40/50mm 5V (J6) | $35-55 | Mercado Libre, AliExpress |
 | 1 | TH1 | Termistor NTC 10kΩ | $12-18 | Mouser, LCSC |
 | 1 | Q2 | MOSFET N-Ch lógico (driver ventilador) | AO3400A | $3-6 | LCSC |
 | 1 | D6 | Diodo Schottky rueda libre (ventilador) | 1N5822 | $8-12 | SASA, Mouser |
@@ -271,10 +271,11 @@ CD4052 (U9) + Bluetooth CSR8645 (U10)**. Aclaraciones:
 - **Driver de ventilador (R15/Q2/D6/J6):** `FAN_ON` es solo el nivel lógico del comparador;
   el LM393 no puede entregar la corriente de un ventilador real. R15 (100Ω) + Q2 (MOSFET
   N-Ch AO3400A) forman un interruptor de bajo lado que conmuta el retorno del ventilador a
-  GND; D6 (1N5822) absorbe el pico inductivo al apagar. El ventilador se alimenta de **PVCC
-  (+24V)** en vez de 12V (no existe rail de 12V en la placa) — el BOM de gestión térmica se
-  actualizó de 12V a 24V en consecuencia. El pin `FAN_ON` del ATmega (PD4) solo **sensa**
-  el estado; el LM393 enciende/apaga el ventilador de forma autónoma por hardware.
+  GND; D6 (1N5822) absorbe el pico inductivo al apagar. El ventilador se alimenta de **+5V**
+  (ventilador pequeño 40/50mm, ~100-200mA — ese rail ya existe y le sobra margen; no se usó
+  PVCC/+24V para evitar un ventilador de mayor voltaje/tamaño). El pin `FAN_ON` del ATmega
+  (PD4) solo **sensa** el estado; el LM393 enciende/apaga el ventilador de forma autónoma
+  por hardware.
 
 ### Elementos opcionales / de chasis (no en el esquemático principal)
 
