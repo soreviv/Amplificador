@@ -106,6 +106,10 @@ LAYOUT = {
     "FB1": (64, 12, 0),    # ferrite bead
     "C1":  (20, 34, 0),    # 2200uF bulk
     "U5":  (78, 13, 0),    # LM2596 buck -> +5V
+    "C22": (66, 20, 0),    # input bulk cap (U5)
+    "D5":  (74, 22, 0),    # catch diode (U5)
+    "L5":  (84, 20, 0),    # power inductor (U5)
+    "C21": (91, 22, 0),    # output bulk cap (U5)
     # ---- analog regulators (top-right band) ----
     "U6":  (95, 12, 0),    # LM317 +15V
     "U7":  (108, 12, 0),   # LM337 -15V
@@ -152,6 +156,11 @@ LAYOUT = {
     "U8":  (128, 84, 0),   # LM393
     "TH1": (128, 91, 0),   # NTC
     "R2":  (122, 96, 0), "R3": (130, 96, 0), "R4": (135, 96, 0),
+    "R14": (138, 76, 0),   # FAN_ON pull-up
+    "R15": (138, 80, 0),   # MOSFET gate resistor
+    "Q2":  (138, 84, 0),   # low-side N-MOSFET (fan driver)
+    "D6":  (134, 88, 0),   # flyback diode (fan)
+    "J6":  (143, 88, 90),  # fan terminal (+5V)
 }
 
 placed = []
@@ -259,5 +268,5 @@ pcb = f'''(kicad_pcb
 
 if __name__ == "__main__":
     open(OUT, "w").write(pcb)
-    print(f"PCB written: {n} footprints, {len(netnames)} nets, "
+    print(f"PCB written: {len(placed)} footprints, {len(netnames)} nets, "
           f"board {board_w:g}x{board_h:g} mm")
