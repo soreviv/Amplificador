@@ -153,9 +153,9 @@ def get_symbol(lib_id):
 # ---------------------------------------------------------------- components
 # Each: (ref, lib_id, value, footprint, (x,y), {pin: net})
 COMPONENTS = []
-def C(ref, lib_id, value, footprint, at, nets, nc=None):
+def C(ref, lib_id, value, footprint, at, nets, nc=None, dnp=False):
     COMPONENTS.append(dict(ref=ref, lib_id=lib_id, value=value, fp=footprint,
-                           at=at, nets=nets, nc=nc or []))
+                           at=at, nets=nets, nc=nc or [], dnp=dnp))
 
 # ---- Power input & protection ----
 C("J8","Connector:Barrel_Jack","DC_24V_5A","Connector_BarrelJack:BarrelJack_Horizontal",
@@ -173,7 +173,15 @@ C("C1","Device:C_Polarized","2200uF/35V","Capacitor_THT:CP_Radial_D16.0mm_P7.50m
 
 # ---- Regulators ----
 C("U5","Regulator_Switching:LM2596S-5","LM2596S-5.0","Package_TO_SOT_SMD:TO-263-5_TabPin3",
-  (200,40), {"1":"+24V","2":"+5V","3":"GND","4":"+5V","5":"GND"})
+  (200,40), {"1":"+24V","2":"SW5V","3":"GND","4":"+5V","5":"GND"})
+C("C22","Device:C_Polarized","100uF/35V","Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+  (195,55), {"1":"+24V","2":"GND"})
+C("D3","Diode:1N5822","1N5822","Diode_SMD:D_SMB_Handsoldering",
+  (215,40), {"1":"SW5V","2":"GND"})
+C("L5","Device:L","33uH","Inductor_SMD:L_Bourns_SRR1260",
+  (230,55), {"1":"SW5V","2":"+5V"})
+C("C21","Device:C_Polarized","100uF/25V","Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
+  (245,55), {"1":"+5V","2":"GND"})
 C("U6","Regulator_Linear:LM317_TO-220","LM317T","Package_TO_SOT_THT:TO-220-3_Vertical",
   (200,90), {"3":"+24V","2":"+15V","1":"ADJ15"})
 C("R10","Device:R","240","Resistor_SMD:R_0805_2012Metric",
@@ -268,7 +276,7 @@ C("U4","MCU_Microchip_ATmega:ATmega328P-A","ATmega328P-AU","Package_QFP:TQFP-32_
     "4":"+5V","6":"+5V","18":"+5V","20":"+5V",
     "3":"GND","5":"GND","21":"GND",
     "7":"XTAL1","8":"XTAL2","29":"RESET_N",
-    "17":"SPI_MOSI","16":"SPI_MISO","15":"SPI_SCK","14":"CS_PGA",
+    "15":"SPI_MOSI","16":"SPI_MISO","17":"SPI_SCK","14":"CS_PGA",
     "27":"I2C_SDA","28":"I2C_SCL",
     "12":"MUX_A","13":"MUX_B","30":"MUTE_N","31":"ENC_A","32":"ENC_B",
     "9":"ENC_SW","10":"LED_PWR","11":"LED_CLIP",
@@ -285,8 +293,13 @@ C("OLED1","amplificador_clase:SSD1306_I2C","SSD1306","Connector_PinHeader_2.54mm
   (30,110), {"1":"GND","2":"+5V","3":"I2C_SCL","4":"I2C_SDA"})
 C("ENC1","Device:RotaryEncoder_Switch","EC11","Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm",
   (30,150), {"A":"ENC_A","B":"ENC_B","C":"GND","S1":"ENC_SW","S2":"GND"})
-C("RV1","Device:R_Potentiometer_Dual","10k_LOG","Potentiometer_THT:Potentiometer_Alps_RK163_Dual_Horizontal",
-  (400,270), {"1":"VOL_L","2":"SEL_L","3":"GND","4":"VOL_R","5":"SEL_R","6":"GND"})
+# DNP: economy alternative to U2/PGA2311 (see BOM.md). Not populated together
+# with the PGA2311 path, so it must not share nets with VOL_*/SEL_* (those are
+# the PGA2311's own output/input and bridging them would feed its output back
+# into its input).
+C("RV1","Device:R_Potentiometer_Dual","10k_LOG_DNP","Potentiometer_THT:Potentiometer_Alps_RK163_Dual_Horizontal",
+  (400,270), {"1":"RV1_L_A","2":"RV1_L_W","3":"GND","4":"RV1_R_A","5":"RV1_R_W","6":"GND"},
+  dnp=True)
 C("LED1","Device:LED","PWR_GRN","LED_SMD:LED_0805_2012Metric",(360,290),{"2":"LED_PWR","1":"LED_A1"})
 C("R5","Device:R","1k","Resistor_SMD:R_0805_2012Metric",(375,290),{"1":"LED_A1","2":"GND"})
 C("LED2","Device:LED","CLIP_RED","LED_SMD:LED_0805_2012Metric",(360,305),{"2":"LED_CLIP","1":"LED_A2"})
@@ -300,6 +313,9 @@ C("R4","Device:R","4.7k","Resistor_SMD:R_0805_2012Metric",(80,80),{"1":"TREF","2
 C("U8","amplificador_clase:LM393","LM393","Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
   (110,300), {"3":"NTC_SENSE","2":"TREF","1":"FAN_ON","8":"+5V","4":"GND",
               "5":"GND","6":"GND"}, nc=["7"])
+# Pull-up for LM393 open-collector output (U8 pin1 can only pull low); the
+# ATmega pin on this net must be configured as input only.
+C("R14","Device:R","10k","Resistor_SMD:R_0805_2012Metric",(125,300),{"1":"+5V","2":"FAN_ON"})
 
 # Decoupling for analog ICs
 C("C17","Device:C","100nF","Capacitor_SMD:C_0603_1608Metric",(120,180),{"1":"+15V","2":"GND"})
@@ -326,7 +342,8 @@ def emit_symbol_instance(comp):
     lines.append(f'    (lib_id "{comp["lib_id"]}")')
     lines.append(f"    (at {px:g} {py:g} 0)")
     lines.append("    (unit 1)")
-    lines.append("    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)")
+    dnp_txt = "yes" if comp.get("dnp") else "no"
+    lines.append(f"    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp {dnp_txt})")
     lines.append(f'    (uuid "{su}")')
     lines.append(f'    (property "Reference" "{comp["ref"]}" (at {px:g} {py-1.27:g} 0) '
                  f'(effects (font (size 1.27 1.27)) (justify left)))')
