@@ -106,10 +106,10 @@ LAYOUT = {
     "FB1": (64, 12, 0),    # ferrite bead
     "C1":  (20, 34, 0),    # 2200uF bulk
     "U5":  (78, 13, 0),    # LM2596 buck -> +5V
-    "C22": (66, 20, 0),    # input bulk cap (U5)
-    "D5":  (74, 22, 0),    # catch diode (U5)
-    "L5":  (84, 20, 0),    # power inductor (U5)
-    "C21": (91, 22, 0),    # output bulk cap (U5)
+    "C22": (40, 26, 0),    # input bulk cap (U5)
+    "D5":  (58, 28, 0),    # catch diode (U5)
+    "L5":  (75, 28, 0),    # power inductor (U5)
+    "C21": (88, 28, 0),    # output bulk cap (U5)
     # ---- analog regulators (top-right band) ----
     "U6":  (95, 12, 0),    # LM317 +15V
     "U7":  (108, 12, 0),   # LM337 -15V
