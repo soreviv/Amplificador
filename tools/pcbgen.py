@@ -106,10 +106,10 @@ LAYOUT = {
     "FB1": (64, 12, 0),    # ferrite bead
     "C1":  (20, 34, 0),    # 2200uF bulk
     "U5":  (78, 13, 0),    # LM2596 buck -> +5V
-    "C22": (40, 26, 0),    # input bulk cap (U5)
-    "D5":  (58, 28, 0),    # catch diode (U5)
-    "L5":  (75, 28, 0),    # power inductor (U5)
-    "C21": (88, 28, 0),    # output bulk cap (U5)
+    "C22": (78.72, 38.098, 0),   # input bulk cap (U5)
+    "D5": (67.77, 41.848, 0),    # catch diode (U5)
+    "L5": (68.525, 29.098, 0),   # power inductor (U5)
+    "C21": (79.089, 26.248, 0),  # output bulk cap (U5)
     # ---- analog regulators (top-right band) ----
     "U6":  (95, 12, 0),    # LM317 +15V
     "U7":  (108, 12, 0),   # LM337 -15V
@@ -156,11 +156,11 @@ LAYOUT = {
     "U8":  (128, 84, 0),   # LM393
     "TH1": (128, 91, 0),   # NTC
     "R2":  (122, 96, 0), "R3": (130, 96, 0), "R4": (135, 96, 0),
-    "R14": (138, 76, 0),   # FAN_ON pull-up
-    "R15": (138, 80, 0),   # MOSFET gate resistor
-    "Q2":  (138, 84, 0),   # low-side N-MOSFET (fan driver)
-    "D6":  (134, 88, 0),   # flyback diode (fan)
-    "J6":  (143, 88, 90),  # fan terminal (+5V)
+    "R14": (143.705, 59.498, 0),  # FAN_ON pull-up
+    "R15": (139.705, 59.498, 0),  # MOSFET gate resistor
+    "Q2": (121.411, 74.248, 0),   # low-side N-MOSFET (fan driver)
+    "D6": (139.77, 78.848, 0),    # flyback diode (fan)
+    "J6": (123.302, 40.155, 90),  # fan terminal (+5V)
 }
 
 placed = []
