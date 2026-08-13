@@ -42,6 +42,22 @@ for py, cx, cy, net in [(59.075, 105.775, 59.0, "OUTPR"),
 track(101.65, 65.575, 101.65, 66.875, "PVCC", 0.5, pcbnew.F_Cu)
 track(101.65, 57.125, 101.65, 57.775, "PVCC", 0.5, pcbnew.F_Cu)
 
+# PVCC jumper: FB1 pad2 has no viable short escape to the rest of the PVCC
+# net (nearest existing PVCC copper is ~43mm away across the LM2596 buck
+# cluster); FreeRouting could not close this gap on its own (converges to
+# the same 2-unrouted result regardless of pass count). Hand-routed on B.Cu,
+# waypoints found via a collision-checked path search against every other
+# net's B.Cu tracks/vias/THT pads in the region (0.25mm clearance + 0.2mm
+# half track width margin).
+pvcc_via_x, pvcc_via_y = 65.0, 12.0
+track(65.0625, 12.0, pvcc_via_x, pvcc_via_y, "PVCC", 0.3, pcbnew.F_Cu)
+via(pvcc_via_x, pvcc_via_y, "PVCC")
+pvcc_path = [(65.0, 12.0), (65.0, 27.0), (77.5, 39.5), (78.5, 40.0),
+             (82.25, 40.0), (83.5, 38.75), (92.0, 30.0), (92.75, 30.0),
+             (93.25, 30.5), (93.25, 40.75), (83.0, 51.0)]
+for (x1, y1), (x2, y2) in zip(pvcc_path, pvcc_path[1:]):
+    track(x1, y1, x2, y2, "PVCC", 0.4, pcbnew.B_Cu)
+
 # GND pin ties: reserve an outward stub + plane via so the router keeps clear.
 for (px, py), (vx, vy) in [((55.84, 88.80), (54.60, 88.80)),
                            ((55.84, 90.40), (54.60, 90.40)),
