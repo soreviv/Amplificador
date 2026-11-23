@@ -7,3 +7,13 @@ _autosave*
 
 # Paquete de fabricacion generado por tools/gen_fab.sh
 fab/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# KiCad lock files
+~*.lck
+
+# Archivos de referencia externos
+snapeda_page.html
